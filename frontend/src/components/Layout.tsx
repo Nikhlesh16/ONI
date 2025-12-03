@@ -11,6 +11,7 @@ const Layout: React.FC = () => {
         <Link to="/books">Books</Link>
         <Link to="/authors">Authors</Link>
         <Link to="/borrows">My Borrows</Link>
+        {user?.role === 'ADMIN' && <Link to="/users">Users</Link>}
         <div style={{ marginLeft: 'auto', display: 'flex', gap: '1rem', alignItems: 'center' }}>
           <span>
             {user?.name || user?.email} ({user?.role})

@@ -13,7 +13,7 @@ export class JwtGuard implements CanActivate {
     if (!token) throw new UnauthorizedException('No token provided')
     
     try {
-      const payload = jwt.verify(token, JWT_SECRET)
+      const payload = jwt.verify(token, JWT_SECRET as any)
       req.user = payload
       return true
     } catch (err) {

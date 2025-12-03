@@ -5,6 +5,8 @@ export interface User {
   email: string
   name?: string
   role: 'USER' | 'ADMIN'
+  createdAt?: string
+  borrows?: Borrow[]
 }
 
 export const authAPI = {
@@ -26,6 +28,10 @@ export const usersAPI = {
   list: async () => {
     const res = await api.get('/users')
     return res.data
+  },
+  listWithBorrows: async () => {
+    const res = await api.get('/users/with-borrows')
+    return res.data as User[]
   }
 }
 

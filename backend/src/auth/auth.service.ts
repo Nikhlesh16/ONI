@@ -4,7 +4,6 @@ import * as bcrypt from 'bcrypt'
 import * as jwt from 'jsonwebtoken'
 
 const JWT_SECRET = process.env.JWT_SECRET || 'replace_me_with_a_strong_secret'
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '3600s'
 
 @Injectable()
 export class AuthService {
@@ -18,7 +17,7 @@ export class AuthService {
     if (!ok) throw new UnauthorizedException('Invalid credentials')
     
     const payload = { sub: user.id, email: user.email, role: user.role }
-    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN })
+    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '1h' } as any)
     
     return { access_token: token }
   }

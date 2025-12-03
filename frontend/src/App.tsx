@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage'
 import BooksPage from './pages/BooksPage'
 import AuthorsPage from './pages/AuthorsPage'
 import BorrowsPage from './pages/BorrowsPage'
+import UsersPage from './pages/UsersPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
 
@@ -26,6 +27,7 @@ function App() {
             <Route path="books" element={<BooksPage />} />
             <Route path="authors" element={<AuthorsPage />} />
             <Route path="borrows" element={<BorrowsPage />} />
+            <Route path="users" element={<UsersPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -27,4 +27,35 @@ export class UsersService {
     const { password, ...result } = user
     return result
   }
+
+  async findAllWithBorrows() {
+    const users = await this.prisma.user.findMany({
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        role: true,
+        createdAt: true,
+        borrows: {
+          select: {
+            id: true,
+            bookId: true,
+            borrowedAt: true,
+            returnedAt: true,
+            book: {
+              select: {
+                title: true,
+                author: {
+                  select: {
+                    name: true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    })
+    return users
+  }
 }

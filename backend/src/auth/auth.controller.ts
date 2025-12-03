@@ -2,8 +2,8 @@ import { Controller, Post, Body } from '@nestjs/common'
 import { AuthService } from './auth.service'
 
 class LoginDto {
-  email: string
-  password: string
+  email!: string
+  password!: string
 }
 
 @Controller('auth')
