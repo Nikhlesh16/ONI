@@ -31,7 +31,9 @@ export class BooksService {
     return this.prisma.book.update({ where: { id }, data })
   }
 
-  delete(id: string) {
+  async delete(id: string) {
+    // Delete all borrow records first to avoid foreign key constraint
+    await this.prisma.borrow.deleteMany({ where: { bookId: id } })
     return this.prisma.book.delete({ where: { id } })
   }
 

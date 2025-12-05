@@ -12,7 +12,7 @@ model User {
   email     String   @unique
   name      String?
   password  String
-  role      UserRole @default(USER)
+  role      String   @default("USER")
   borrows   Borrow[]
   createdAt DateTime @default(now())
 }
@@ -44,9 +44,4 @@ model Borrow {
   bookId     String
   borrowedAt DateTime  @default(now())
   returnedAt DateTime?
-}
-
-enum UserRole {
-  USER
-  ADMIN
 }

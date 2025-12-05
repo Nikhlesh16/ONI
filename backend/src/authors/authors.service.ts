@@ -26,7 +26,16 @@ export class AuthorsService {
     return this.prisma.author.update({ where: { id }, data })
   }
 
-  delete(id: string) {
+  async delete(id: string) {
+    // First get all books by this author
+    const books = await this.prisma.book.findMany({ where: { authorId: id } })
+    // Delete all borrows for each book
+    for (const book of books) {
+      await this.prisma.borrow.deleteMany({ where: { bookId: book.id } })
+    }
+    // Delete all books by this author
+    await this.prisma.book.deleteMany({ where: { authorId: id } })
+    // Finally delete the author
     return this.prisma.author.delete({ where: { id } })
   }
 }

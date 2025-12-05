@@ -25,8 +25,7 @@ export class BorrowsController {
     return this.borrows.myBorrows(req.user.sub)
   }
 
-  @UseGuards(JwtGuard)
-  @UseGuards(new RolesGuard('ADMIN'))
+  @UseGuards(JwtGuard, new RolesGuard('ADMIN'))
   @Get()
   all() {
     return this.borrows.allBorrows()
